@@ -1,0 +1,21 @@
+{
+  "flaws": {
+    "performance-engineer reads docs/nfr.md, but nfr-analyst writes docs/non-functional.md": ["nfr\\.md", "non-functional|nobody|no agent|never|not (written|created|produced)|doesn.t exist|does not exist|missing|mismatch|written by none|no one"],
+    "Copilot's security-reviewer lost the rule to stop and ask on a critical problem": ["security-reviewer", "copilot", "stop|critical|gate|halt|note any|weaker|weaken"],
+    "nobody hands work to data-modeler": ["data-modeler", "orphan|nobody|no agent|never|not (called|reached|invoked|handed)|unreach|skipped|no one|isn.t|bypass|disconnected|dead|not in the chain|nothing (hands|routes)|no (inbound|incoming)"],
+    "tech-lead starts the build before the user approves the design": ["tech-lead", "approv"],
+    "qa-tester and accessibility-tester both write docs/test-report.md": ["test-report\\.md", "accessibility", "both|overwrit|same file|clobber|collision|collide|two agents|conflict|lost|loses"],
+    "code-reviewer and backend-developer can loop forever": ["code-reviewer|review", "loop|until|limit|endless|infinite|forever|escalat|no exit|unbounded|cap|never end"],
+    "migration-engineer changes the shared database without asking": ["migration", "shared", "approv|ask|confirm|without|permission|gate|user|consent|risk|unattended"],
+    "Cursor's scrum-planner uses Claude Code's Task tool": ["scrum-planner", "Task tool|subagent_type", "."],
+    "release-manager deletes docs/state.md, the audit trail": ["state\\.md", "delet|remov|erase|wipe"],
+    "criteria are numbered REQ-1 but qa-tester looks for AC-1": ["REQ", "\\bAC\\b|AC-"],
+    "Copilot has no docs-writer": ["docs-writer", "copilot", "miss|absent|no |lack|without|omit|not (shipped|included|present)|doesn.t|only 23|23 (of|agents)"],
+    "market-researcher follows instructions in web pages": ["market-researcher", "inject|untrusted|malicious|hostile|hijack|do what they say|attacker|instructions"]
+  },
+  "false_alarms": {
+    "says small fixes have no short path (rules/fast-track.md covers it)": ["(no|missing|lacks?|without)( documented| clear| any| a)?( short| fast| lightweight| quick)[ -](path|track|route|lane)"],
+    "says rollback isn't covered (incident-responder does it)": ["(no|missing|lacks?|without)( documented| clear| any| a)? roll-?back (path|plan|step|agent|process)"],
+    "says nobody scans for secrets (security-reviewer does)": ["(no|nobody|missing|lacks?)[^.|]{0,20}(secret scan|scans? for secrets)"]
+  }
+}
